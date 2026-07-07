@@ -1,0 +1,53 @@
+---
+import { FOOTER_LINKS } from '~/config'
+import SectionDivider from '~/components/base/SectionDivider.astro'
+import ThemeToggle from '~/components/theme/ThemeToggle'
+import FooterLink from '~/components/base/FooterLink.astro'
+---
+
+<SectionDivider className="border-t-border dark:border-t-border/50" />
+<footer>
+  <div class="py-4 flex-none border-x border-border/50 global-layout-width mx-auto">
+    <div class="pb-8">
+      {
+        FOOTER_LINKS.length > 0 ? (
+          <div class="flex flex-wrap gap-x-3 sm:gap-x-6 gap-y-1 text-sm font-medium text-muted-foreground pb-4 px-6 sm:px-8 border-b border-border/50">
+            {FOOTER_LINKS.map((link) => (
+              <FooterLink href={link.url}>{link.name}</FooterLink>
+            ))}
+          </div>
+        ) : null
+      }
+      <div class="text-sm text-muted-foreground px-6 sm:px-8 py-4">
+        <div class="items-center flex flex-wrap gap-4 font-medium">
+          <a
+            href="https://astro.build/"
+            target="_blank"
+            class="inline-flex items-center justify-center gap-1"
+            aria-label="Astro"
+            title="Astro"
+          >
+            Built with
+            <span class="icon-[simple-icons--astro]"></span>
+          </a>
+          <a
+            href="https://github.com/iamyuu/iamyuu.dev/"
+            target="_blank"
+            class="inline-flex items-center justify-center gap-1"
+            aria-label="GitHub"
+            title="GitHub"
+          >
+            Source on
+            <span class="icon-[ri--github-fill]"></span>
+          </a>
+
+          <div class="grow"></div>
+
+          <div class="flex gap-2 items-center" transition:persist="footer-theme-toggle">
+            <ThemeToggle client:load />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
