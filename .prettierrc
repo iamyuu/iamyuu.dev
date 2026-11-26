@@ -16,7 +16,7 @@
   "endOfLine": "lf",
   "embeddedLanguageFormatting": "auto",
   "singleAttributePerLine": false,
-  "plugins": ["prettier-plugin-astro"],
+  "plugins": ["prettier-plugin-astro", "prettier-plugin-svelte"],
   "overrides": [
     {
       "files": "*.astro",
@@ -24,6 +24,12 @@
         "parser": "astro",
         "astroAllowShorthand": true,
         "astroSkipFrontmatter": false
+      }
+    },
+    {
+      "files": "*.svelte",
+      "options": {
+        "parser": "svelte"
       }
     }
   ]
