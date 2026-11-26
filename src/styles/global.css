@@ -251,6 +251,7 @@ time {
 }
 
 .d-chain .note {
+  margin-left: 0.85rem;
   color: var(--dossier-muted);
 }
 
