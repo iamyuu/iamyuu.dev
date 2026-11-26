@@ -1,0 +1,16 @@
+{
+  "order": 2,
+  "number": "002",
+  "title": "TODO — featured project",
+  "category": "Reserved",
+  "filed": "UNFILED",
+  "summary": "This slot is reserved. A second featured project will be filed here once it is chosen. Nothing in this folder is a real engagement.",
+  "problem": "Reserved. The problem statement will be written when a project is selected.",
+  "did": "Reserved. The work note will be written when a project is selected.",
+  "result": "Reserved. No outcome is claimed for this slot.",
+  "shelf": "—",
+  "shelfClass": "Reserved",
+  "span": "—",
+  "status": "TODO · slot reserved",
+  "placeholder": true
+}

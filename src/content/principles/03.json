@@ -1,0 +1,5 @@
+{
+  "order": 3,
+  "title": "Shared packages over copy-paste",
+  "body": "Utils, an atomic-design component library, and icons live in shared packages. Apps consume the package. They do not fork the component."
+}

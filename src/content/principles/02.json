@@ -1,0 +1,5 @@
+{
+  "order": 2,
+  "title": "Schema-driven interfaces",
+  "body": "Forms, tables, and API clients render from a schema or a spec. The interface follows the contract instead of a second copy typed by hand."
+}

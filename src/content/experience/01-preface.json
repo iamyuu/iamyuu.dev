@@ -1,0 +1,20 @@
+{
+  "order": 1,
+  "kind": "preface",
+  "track": "internship",
+  "label": "Preface",
+  "span": "Aug 2017 – Oct 2017",
+  "posts": [
+    {
+      "org": "U-Solution",
+      "url": "https://u-solution.id/",
+      "blurb": "IT solutions company developing web applications for clients",
+      "role": "Internship",
+      "dates": "Aug 2017 – Oct 2017",
+      "bullets": [
+        "Built and maintained client web applications in Laravel and MySQL.",
+        "Built frontend and backend features for client websites and internal business workflows."
+      ]
+    }
+  ]
+}

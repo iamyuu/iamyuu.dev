@@ -1,0 +1,5 @@
+{
+  "order": 1,
+  "title": "Type-safe end to end",
+  "body": "TypeScript runs from the contract to the screen. Shared types and generated clients mean a change in the schema is a compile error, not a surprise in review."
+}

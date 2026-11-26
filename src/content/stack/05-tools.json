@@ -1,0 +1,19 @@
+{
+  "order": 5,
+  "label": "Testing & tools",
+  "items": [
+    "Jest",
+    "Vitest",
+    "Testing Library",
+    "Playwright",
+    "Docker",
+    "GitHub Actions",
+    "CI/CD",
+    "Turborepo",
+    "pnpm (catalogs)",
+    "Biome",
+    "Git",
+    "Jira",
+    "Figma"
+  ]
+}

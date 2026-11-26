@@ -1,0 +1,24 @@
+{
+  "order": 3,
+  "kind": "revision",
+  "rev": "2",
+  "track": "mobile",
+  "label": "Rev. 2",
+  "span": "Dec 2018 – May 2021",
+  "posts": [
+    {
+      "org": "ACHIKO (formerly Mimopay)",
+      "url": "https://achiko.co",
+      "logo": "/images/company/achiko.jpg",
+      "blurb": "Health technology company developing digital passport solution. Mimopay, a fintech and gaming platform, merged with a foreign company and rebranded as ACHIKO; the same team continued.",
+      "role": "Mobile Developer",
+      "dates": "Dec 2018 – May 2021",
+      "bullets": [
+        "Built and published Teman Sehat, a COVID-19 mobile app, to the Play Store and App Store for ~10k users.",
+        "Built an internal attendance dashboard in React and GraphQL, used by ~50 employees.",
+        "Interviewed ~20 frontend candidates for hiring decisions and mentored junior frontend developers.",
+        "Built a custom Node.js server for a React SPA, making ~50 news pages indexable without a full SSR migration."
+      ]
+    }
+  ]
+}

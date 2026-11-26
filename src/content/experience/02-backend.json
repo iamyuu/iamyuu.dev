@@ -1,0 +1,32 @@
+{
+  "order": 2,
+  "kind": "revision",
+  "rev": "1",
+  "track": "backend",
+  "label": "Rev. 1",
+  "span": "Jul 2018 – Dec 2018",
+  "posts": [
+    {
+      "org": "Multi Visi Paragon",
+      "url": "https://multivisiparagon.co.id/",
+      "blurb": "IT solutions company building custom software for clients",
+      "role": "Back End Developer",
+      "dates": "Jul 2018 – Sep 2018",
+      "bullets": [
+        "Maintained and improved Node.js and PostgreSQL services for client business applications.",
+        "Fixed production issues in existing systems, improving application reliability and stability.",
+        "Partnered with clients to capture requirements and configure application deployments."
+      ]
+    },
+    {
+      "org": "Mimopay",
+      "url": "https://www.mimopay.com",
+      "logo": "/images/company/mimopay.jpeg",
+      "role": "PHP Developer (Mimopay)",
+      "dates": "Sep 2018 – Dec 2018",
+      "bullets": [
+        "Built Gamespark, a Laravel esports news and tournament product, with automatic bracket generation for ~30 tournaments and a frontend bracket UI covering ~6 bracket flows."
+      ]
+    }
+  ]
+}

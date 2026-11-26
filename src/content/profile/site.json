@@ -1,0 +1,60 @@
+{
+  "name": "Muhammad Yusuf",
+  "role": "Software Engineer (Mobile Lead)",
+  "email": "yusuf@iamyuu.dev",
+  "github": "https://github.com/iamyuu",
+  "linkedin": "https://www.linkedin.com/in/iamyuu/",
+  "website": "https://iamyuu.dev",
+  "location": "Jakarta",
+  "proof": "8+ yrs · BE / FE / mobile · Jakarta",
+  "chain": ["backend", "frontend", "mobile"],
+  "chainNote": "// eight years, one path",
+  "opening": "Software Engineer with 8+ years shipping web and mobile products on the TypeScript stack, for 7.5k+ telecom linemen and research tools used by 100k+ monthly users.",
+  "summary": [
+    "Proficient in frontend frameworks (React, Next.js, React Native), state and data (TanStack Query, Redux Toolkit, RTK Query), APIs (GraphQL, OpenAPI), and backends (Node.js).",
+    "Deep expertise in shared monorepo packages and design systems (atomic design, schema-driven forms and tables) and in migrating legacy platforms to React and React Native.",
+    "Partners with product managers, designers, and frontend and backend teammates to turn research platform requirements into shipped features.",
+    "Hands-on leader who built the company's first mobile division, mentoring a team of 3 mobile engineers and 2 junior developers and reviewing the juniors' code.",
+    "Guides AI coding agents with repo skills so generated code follows team conventions, and published Grid.js Svelte, an open-source package on npm."
+  ],
+  "photo": "https://i.pravatar.cc/480?u=iamyuu-dossier-placeholder",
+  "docId": "YM-2026",
+  "revision": "Rev. 2026",
+  "talks": [
+    { "title": "CRUD in React", "event": "1st webinar reactjs.id" },
+    { "title": "Approach with React Apollo (Suspense)", "event": "6th meetup reactjs.id" },
+    { "title": "Introduction to Svelte", "event": "Developer talks" },
+    { "title": "Getting Started with Sapper", "event": "Meetup collaboration vuejs.id x reactjs.id x sveltejs.id" },
+    { "title": "Introduction to State Machine", "event": "Internal Populix Talks" }
+  ],
+  "notes": [
+    {
+      "kind": "suggestion",
+      "text": "The opening line already carries the years and the users."
+    },
+    {
+      "kind": "nit",
+      "text": "Leave Grid.js Svelte named as printed."
+    },
+    {
+      "kind": "nit",
+      "text": "Mentoring counts stay as printed: 3 and 2."
+    }
+  ],
+  "education": [
+    {
+      "school": "BINUS University",
+      "url": "https://binus.ac.id/",
+      "credential": "Bachelor of Information Systems",
+      "dates": "2019 – 2023",
+      "logo": "/images/university/binus.png"
+    },
+    {
+      "school": "SMK Wikrama Bogor",
+      "url": "https://smkwikrama.sch.id/",
+      "credential": "Vocational High School, Software Engineering (Rekayasa Perangkat Lunak)",
+      "dates": "2015 – 2018",
+      "logo": "/images/university/wikrama.png"
+    }
+  ]
+}
