@@ -1,0 +1,428 @@
+@font-face {
+  font-family: Charter;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/charter/charter-regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+}
+
+:root {
+  color-scheme: only light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--dossier-parchment);
+  color: var(--dossier-ink);
+  font-family: Charter, 'Bitstream Charter', Palatino, 'Palatino Linotype', serif;
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  font-weight: 400;
+  font-style: normal;
+}
+
+::selection {
+  background: var(--dossier-blue);
+  color: var(--dossier-parchment);
+}
+
+:focus-visible {
+  outline: 1px solid var(--dossier-blue);
+  outline-offset: 3px;
+}
+
+.font-mono,
+time {
+  font-variant-numeric: tabular-nums;
+}
+
+.d-kicker {
+  @apply font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted;
+}
+
+.d-frame {
+  position: relative;
+}
+
+.d-crop {
+  position: absolute;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-color: rgba(28, 27, 23, 0.35);
+  border-style: solid;
+}
+
+.d-crop-tl {
+  top: 0.35rem;
+  left: 0;
+  border-width: 1px 0 0 1px;
+}
+
+.d-crop-tr {
+  top: 0.35rem;
+  right: 0;
+  border-width: 1px 1px 0 0;
+}
+
+.d-crop-bl {
+  bottom: 0.35rem;
+  left: 0;
+  border-width: 0 0 1px 1px;
+}
+
+.d-crop-br {
+  right: 0;
+  bottom: 0.35rem;
+  border-width: 0 1px 1px 0;
+}
+
+.d-rule {
+  height: 1px;
+  background: var(--dossier-line);
+}
+
+.d-photo {
+  position: relative;
+  width: 9.6rem;
+  background: #fff;
+  padding: 0.5rem 0.5rem 0.65rem;
+  box-shadow: var(--dossier-shadow), var(--dossier-ring);
+  transform: rotate(-1.5deg);
+}
+
+.d-photo-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--dossier-parchment);
+}
+
+.d-photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.35);
+  transition: filter 0.45s ease;
+}
+
+.d-photo-ink,
+.d-photo-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.d-photo-ink {
+  background: var(--dossier-blue);
+  mix-blend-mode: color;
+}
+
+.d-photo-dots {
+  background-image: radial-gradient(rgba(245, 244, 237, 0.94) 0.72px, transparent 0.9px);
+  background-size: 3px 3px;
+  mix-blend-mode: multiply;
+}
+
+.d-photo:hover img,
+.d-photo:focus-within img {
+  filter: none;
+}
+
+.d-photo:hover .d-photo-ink,
+.d-photo:hover .d-photo-dots,
+.d-photo:focus-within .d-photo-ink,
+.d-photo:focus-within .d-photo-dots {
+  opacity: 0;
+}
+
+.d-clip {
+  position: absolute;
+  z-index: 2;
+  color: #6d6a62;
+}
+
+.d-sticker {
+  position: absolute;
+  top: -0.35rem;
+  right: -0.7rem;
+  z-index: 3;
+  transform: rotate(7deg);
+  border: 1px solid rgba(28, 27, 23, 0.18);
+  background: #fff;
+  box-shadow: var(--dossier-shadow);
+  padding: 0.28rem 0.38rem;
+  color: var(--dossier-ink);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.d-role {
+  width: 11.2rem;
+  border: 0;
+  background: var(--dossier-ivory);
+  box-shadow: var(--dossier-shadow), var(--dossier-ring);
+  padding: 1.15rem 0.85rem 0.9rem;
+  transform: rotate(2.4deg);
+}
+
+.d-stamp {
+  color: var(--dossier-blue);
+}
+
+.d-stamp circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-dasharray: 360;
+  stroke-dashoffset: 360;
+  animation: d-draw 1.15s ease forwards;
+}
+
+.d-stamp circle.inner {
+  stroke-width: 0.6;
+  animation-delay: 0.12s;
+}
+
+.d-stamp circle.outer {
+  stroke-width: 1.35;
+}
+
+.d-stamp text {
+  fill: currentColor;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 500;
+}
+
+.d-chain {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.45rem;
+  color: var(--dossier-ink);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.82rem;
+}
+
+.d-chain .step.is-past {
+  text-decoration: line-through;
+  text-decoration-color: var(--dossier-blue);
+  text-decoration-thickness: 1px;
+}
+
+.d-chain.is-drawn .step.is-past {
+  text-decoration: none;
+}
+
+.d-chain .note {
+  color: var(--dossier-muted);
+}
+
+.d-chain svg {
+  position: absolute;
+  overflow: visible;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.d-chain line,
+.d-chain ellipse {
+  fill: none;
+  stroke: var(--dossier-blue);
+  stroke-linecap: round;
+  stroke-width: 1.25;
+}
+
+.d-toc a[aria-current='location'] {
+  color: var(--dossier-blue);
+}
+
+.d-note-rule {
+  width: 1.4rem;
+  height: 1px;
+  background: var(--dossier-line);
+}
+
+.d-folder {
+  position: relative;
+  animation: d-rise 0.7s ease both;
+}
+
+.d-folder:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.d-tab {
+  display: inline-block;
+  margin-left: 1.1rem;
+  border: 1px solid var(--dossier-line);
+  border-bottom: 0;
+  background: var(--dossier-ivory);
+  padding: 0.28rem 0.65rem 0.32rem;
+  color: var(--dossier-muted);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.d-sheet {
+  border: 1px solid var(--dossier-line);
+  background: var(--dossier-ivory);
+  box-shadow: var(--dossier-shadow);
+  padding: 1.35rem 1.25rem 1rem;
+}
+
+.d-filed {
+  display: inline-block;
+  border: 1px solid rgba(27, 54, 93, 0.45);
+  padding: 0.18rem 0.4rem;
+  color: var(--dossier-blue);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.d-logo {
+  height: 1.65rem;
+  width: auto;
+  max-width: 6.5rem;
+  object-fit: contain;
+  background: #fff;
+  padding: 0.12rem 0.28rem;
+}
+
+.d-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.45rem 1rem;
+  font-family: Charter, 'Bitstream Charter', Palatino, serif;
+  font-size: 0.98rem;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.d-btn:hover {
+  text-decoration: none;
+}
+
+.d-btn-fill {
+  background: var(--dossier-blue);
+  color: var(--dossier-parchment);
+}
+
+.d-btn-fill:hover {
+  background: #152a49;
+}
+
+.d-btn-line {
+  border: 1px solid rgba(27, 54, 93, 0.45);
+  background: transparent;
+  color: var(--dossier-ink);
+}
+
+.d-btn-line:hover {
+  background: #fff;
+}
+
+.d-wire {
+  color: var(--dossier-blue);
+}
+
+.d-wire svg,
+.d-wire canvas {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes d-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes d-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 1280px) {
+  .d-folder {
+    position: sticky;
+    top: calc(5.4rem + var(--i) * 0.85rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .d-stamp circle {
+    stroke-dashoffset: 0;
+  }
+
+  .d-photo-frame img {
+    filter: none;
+  }
+
+  .d-photo-ink,
+  .d-photo-dots {
+    opacity: 0;
+  }
+}

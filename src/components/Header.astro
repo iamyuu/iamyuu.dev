@@ -1,0 +1,18 @@
+---
+interface Props {
+  name: string
+}
+
+const { name } = Astro.props
+---
+
+<header class="sticky top-0 z-40 border-b border-[color:var(--dossier-line)] bg-parchment/95 backdrop-blur-sm">
+  <div class="mx-auto flex h-14 w-full max-w-[1120px] items-center justify-between gap-4 px-5 sm:px-8">
+    <a href="#top" class="font-serif text-[1.02rem] text-ink hover:(text-blue)">
+      {name}
+    </a>
+    <a href="/cv.pdf" class="shrink-0 font-mono text-[0.72rem] font-medium text-blue underline-offset-4 hover:(underline)">
+      Download CV
+    </a>
+  </div>
+</header>

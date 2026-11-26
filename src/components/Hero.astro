@@ -1,0 +1,54 @@
+---
+import { getEntry } from 'astro:content'
+import Clock from '~/components/Clock.svelte'
+import RevisionChain from '~/components/RevisionChain.svelte'
+import Stamp from '~/components/Stamp.astro'
+
+const profile = await getEntry('profile', 'site')
+if (!profile) throw new Error('Missing profile entry')
+const { name, proof, chain, chainNote, opening, role, photo, location } = profile.data
+---
+
+<div class="mb-8 flex items-baseline justify-between gap-4 border-t border-[color:var(--dossier-line)] pt-3">
+  <p class="d-kicker">Technical dossier</p>
+  <p class="d-kicker">Rev. 2026</p>
+</div>
+
+<div class="grid items-start gap-10 xl:grid-cols-[minmax(0,36rem)_20rem]">
+  <div>
+    <h1 class="font-serif text-[2.7rem] leading-[0.98] tracking-[-0.02em] text-ink sm:text-[4.15rem]">{name}</h1>
+    <p class="mt-3 font-mono text-[0.78rem] text-muted">{proof}</p>
+    <div class="mt-4">
+      <RevisionChain client:load steps={chain} note={chainNote} />
+    </div>
+    <p class="mt-5 max-w-[38rem] font-serif text-[1.05rem] leading-relaxed">{opening}</p>
+  </div>
+
+  <div class="relative max-w-[22rem] pb-2">
+    <Stamp id="stamp-hero" class="absolute -top-5 -left-6 z-[2] w-[5.1rem] -rotate-12" />
+    <figure class="d-photo">
+      <div class="d-photo-frame">
+        <img src={photo} alt="Placeholder portrait. Not a photograph of Muhammad Yusuf." width="176" height="220" />
+        <span class="d-photo-ink" aria-hidden="true"></span>
+        <span class="d-photo-dots" aria-hidden="true"></span>
+      </div>
+      <svg class="d-clip -top-3 left-1/2 h-8 w-4 -translate-x-1/2" viewBox="0 0 24 48" aria-hidden="true">
+        <path d="M9 16c0-5 6-5 6 0v20c0 7-10 7-10 0V18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+      </svg>
+      <p class="d-sticker">Open to Hire</p>
+    </figure>
+    <aside class="d-role z-[2] mt-4 ml-12 xl:absolute xl:top-[6.4rem] xl:left-[6.6rem] xl:mt-0 xl:ml-0">
+      <svg class="d-clip -top-3 left-6 h-7 w-4" viewBox="0 0 24 48" aria-hidden="true">
+        <path d="M9 16c0-5 6-5 6 0v20c0 7-10 7-10 0V18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+      </svg>
+      <p class="font-mono text-[0.62rem] tracking-[0.16em] text-muted uppercase">Role</p>
+      <p class="mt-1 font-serif text-[0.98rem] leading-snug">{role}</p>
+    </aside>
+    <p class="relative z-[1] mt-3 font-mono text-[0.68rem] leading-relaxed text-muted">
+      <span class="block whitespace-nowrap">Fig. 0 · Attached · 2026</span>
+      <span class="block whitespace-nowrap">
+        Based · {location} · <Clock client:load /> UTC+7
+      </span>
+    </p>
+  </div>
+</div>

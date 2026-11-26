@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 132" fill="none">
+  <rect x="8" y="8" width="224" height="116" stroke="#1B365D" stroke-width="1"/>
+  <path d="M8 22H22M8 8V22M232 22H218M232 8V22M8 110H22M8 124V110M232 110H218M232 124V110" stroke="#1B365D" stroke-width="1"/>
+  <path d="M36 66H204" stroke="#1B365D" stroke-width="0.6" stroke-dasharray="2 3"/>
+  <text x="120" y="62" text-anchor="middle" fill="#1B365D" font-family="ui-monospace, monospace" font-size="11">reserved</text>
+  <text x="120" y="80" text-anchor="middle" fill="#5c5850" font-family="ui-monospace, monospace" font-size="9">fig. — · plate omitted</text>
+</svg>

@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content'
+import WorkArchive from '~/components/WorkArchive.svelte'
+import { toCard } from '~/lib/projects'
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order).map((entry) => toCard(entry))
+---
+
+<section id="work" class="relative mt-16 scroll-mt-28 border-t border-[color:var(--dossier-line)] pt-10">
+  <div class="xl:grid xl:grid-cols-[minmax(0,1fr)_12rem] xl:gap-10">
+    <div>
+      <p class="font-mono text-[0.75rem] tracking-[0.16em] text-blue">02</p>
+      <h2 class="mt-1 font-serif text-[2.4rem] leading-none">Selected work</h2>
+      <p class="mt-4 max-w-[40rem] font-serif text-[1.05rem] leading-relaxed">
+        Two reserved folders. A real project will be filed here when it is chosen. Nothing below is a case study yet.
+      </p>
+    </div>
+    <aside class="mt-6 hidden xl:mt-16 xl:block">
+      <p class="font-mono text-[0.72rem] leading-relaxed text-blue">// read</p>
+      <p class="mt-2 font-serif text-[0.92rem] leading-snug">Two reserved slots. Diagrams wait for a real filing.</p>
+    </aside>
+  </div>
+  <div class="mt-8">
+    <WorkArchive client:visible {projects} />
+  </div>
+</section>

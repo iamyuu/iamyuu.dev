@@ -1,0 +1,31 @@
+---
+import { getEntry } from 'astro:content'
+import About from '~/components/About.astro'
+import Contact from '~/components/Contact.astro'
+import Experience from '~/components/Experience.astro'
+import Hero from '~/components/Hero.astro'
+import Method from '~/components/Method.astro'
+import SelectedWork from '~/components/SelectedWork.astro'
+import Toc from '~/components/Toc.svelte'
+import Layout from '~/layouts/Layout.astro'
+
+const profile = await getEntry('profile', 'site')
+if (!profile) throw new Error('Missing profile entry')
+const { name, opening } = profile.data
+---
+
+<Layout title={`${name} · Technical dossier`} description={opening}>
+  <div class="xl:grid xl:grid-cols-[9.25rem_minmax(0,1fr)] xl:gap-10">
+    <div class="sticky top-14 z-30 -mx-5 mb-6 border-b border-[color:var(--dossier-line)] bg-parchment/95 px-5 py-3 backdrop-blur-sm xl:top-24 xl:z-auto xl:mx-0 xl:mb-0 xl:self-start xl:border-0 xl:bg-transparent xl:p-0">
+      <Toc client:load />
+    </div>
+    <main>
+      <Hero />
+      <About />
+      <SelectedWork />
+      <Experience />
+      <Method />
+      <Contact />
+    </main>
+  </div>
+</Layout>

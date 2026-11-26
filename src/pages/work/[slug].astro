@@ -1,0 +1,83 @@
+---
+import { getCollection, getEntry } from 'astro:content'
+import Layout from '~/layouts/Layout.astro'
+import { toCard } from '~/lib/projects'
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects')
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { slug: project.id },
+  }))
+}
+
+const { slug } = Astro.props
+const entry = await getEntry('projects', slug)
+if (!entry) throw new Error(`Missing project: ${slug}`)
+const project = toCard(entry)
+const profile = await getEntry('profile', 'site')
+if (!profile) throw new Error('Missing profile entry')
+---
+
+<Layout title={`${project.title} · ${profile.data.name}`} description={project.summary}>
+  <main class="max-w-[46rem]">
+    <p class="font-mono text-[0.72rem]">
+      <a class="text-blue hover:(underline)" href="/#work">
+        ← Selected work
+      </a>
+    </p>
+    <p class="d-tab mt-6">{project.category}</p>
+    <article class="d-sheet">
+      {project.placeholder && (
+        <p class="font-mono text-[0.66rem] font-medium tracking-[0.14em] text-blue uppercase">
+          TODO · This page is a reserved slot, not a case study.
+        </p>
+      )}
+      <p class="mt-3 font-mono text-[0.68rem] tracking-[0.14em] text-muted">NO. {project.number}</p>
+      <h1 class="mt-2 font-serif text-[2.4rem] leading-tight">{project.title}</h1>
+      <p class="d-filed mt-3">{project.filed}</p>
+      <p class="mt-4 font-serif text-[1.05rem] leading-relaxed">{project.summary}</p>
+      <figure class="mt-6 max-w-[16rem]">
+        <img src="/images/blueprint-reserved.svg" alt="" width="240" height="132" />
+        <figcaption class="mt-2 font-mono text-[0.66rem] text-muted">fig. — · reserved</figcaption>
+      </figure>
+      <div class="mt-6 space-y-4">
+        <div>
+          <h2 class="font-mono text-[0.66rem] tracking-[0.14em] text-muted uppercase">Problem</h2>
+          <p class="mt-1 font-serif leading-relaxed">{project.problem}</p>
+        </div>
+        <div>
+          <h2 class="font-mono text-[0.66rem] tracking-[0.14em] text-muted uppercase">What I did</h2>
+          <p class="mt-1 font-serif leading-relaxed">{project.did}</p>
+        </div>
+        <div>
+          <h2 class="font-mono text-[0.66rem] tracking-[0.14em] text-muted uppercase">Result</h2>
+          <p class="mt-1 font-serif leading-relaxed">{project.result}</p>
+        </div>
+      </div>
+      <dl class="mt-6 grid grid-cols-2 gap-3 border-t border-[color:var(--dossier-line)] pt-4 sm:grid-cols-4">
+        <div>
+          <dt class="font-mono text-[0.62rem] tracking-[0.14em] text-muted uppercase">Shelf</dt>
+          <dd class="mt-1 font-serif">{project.shelf}</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-[0.62rem] tracking-[0.14em] text-muted uppercase">Class</dt>
+          <dd class="mt-1 font-serif">{project.shelfClass}</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-[0.62rem] tracking-[0.14em] text-muted uppercase">Span</dt>
+          <dd class="mt-1 font-serif">{project.span}</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-[0.62rem] tracking-[0.14em] text-muted uppercase">Status</dt>
+          <dd class="mt-1 font-serif">{project.status}</dd>
+        </div>
+      </dl>
+      {project.href && (
+        <p class="mt-4 font-mono text-[0.75rem]">
+          <a href={project.href}>{project.href}</a>
+        </p>
+      )}
+    </article>
+  </main>
+</Layout>

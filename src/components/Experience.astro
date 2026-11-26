@@ -1,0 +1,101 @@
+---
+import { getCollection, getEntry } from 'astro:content'
+
+const profile = await getEntry('profile', 'site')
+if (!profile) throw new Error('Missing profile entry')
+const revisions = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order)
+const { education } = profile.data
+---
+
+<section id="experience" class="mt-16 scroll-mt-28 border-t border-[color:var(--dossier-line)] pt-10">
+  <div class="xl:grid xl:grid-cols-[minmax(0,1fr)_12rem] xl:gap-10">
+    <div>
+      <p class="font-mono text-[0.75rem] tracking-[0.16em] text-blue">03</p>
+      <h2 class="mt-1 font-serif text-[2.4rem] leading-none">Experience</h2>
+      <p class="mt-4 max-w-[40rem] font-serif text-[1.05rem] leading-relaxed">
+        A revision log of roles, oldest first. Titles, dates, and bullets are the printed CV. The internship is a preface, not a revision.
+        Freelance sits as one group inside the frontend revision.
+      </p>
+    </div>
+    <aside class="mt-6 hidden xl:mt-16 xl:block">
+      <p class="font-mono text-[0.72rem] leading-relaxed text-blue">// log</p>
+      <p class="mt-2 font-serif text-[0.92rem] leading-snug">Rev. 1–4. Oldest first. Path as filed.</p>
+    </aside>
+  </div>
+
+  <div class="mt-8 divide-y divide-[color:var(--dossier-line)] border-t border-[color:var(--dossier-line)]">
+    {revisions.map((revision) => (
+      <article class="grid gap-4 py-6 md:grid-cols-[9.5rem_minmax(0,1fr)] md:gap-8">
+        <header>
+          <p class="font-mono text-[0.72rem] tracking-[0.14em] text-blue uppercase">{revision.data.label}</p>
+          <p class="mt-1 font-mono text-[0.75rem] text-muted">{revision.data.track}</p>
+          <p class="mt-2 font-mono text-[0.72rem] text-muted">{revision.data.span}</p>
+        </header>
+        <div class="space-y-8">
+          {revision.data.posts.map((post) => (
+            <div>
+              <h3 class="font-serif text-[1.35rem] leading-tight">{post.role}</h3>
+              <p class="mt-1 flex flex-wrap items-center gap-2 font-serif text-muted">
+                {post.logo && <img class="d-logo" src={post.logo} alt="" />}
+                {post.url ? (
+                  <a class="hover:(text-blue underline)" href={post.url}>
+                    {post.org}
+                  </a>
+                ) : (
+                  <span>{post.org}</span>
+                )}
+                {!post.compact && <span class="font-mono text-[0.72rem]">· {post.dates}</span>}
+              </p>
+              {post.blurb && <p class="mt-2 max-w-[42rem] font-serif text-[0.98rem] leading-relaxed">{post.blurb}</p>}
+              {post.bullets.length > 0 && (
+                <ul class="mt-3 space-y-1.5">
+                  {post.bullets.map((bullet) => (
+                    <li class="grid grid-cols-[0.8rem_minmax(0,1fr)] gap-2 font-serif text-[0.98rem] leading-relaxed">
+                      <span class="text-muted" aria-hidden="true">
+                        –
+                      </span>
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {post.compact && post.engagements && (
+                <ul class="mt-4 divide-y divide-[color:var(--dossier-line)] border border-[color:var(--dossier-line)] bg-ivory">
+                  {post.engagements.map((engagement) => (
+                    <li class="px-4 py-3">
+                      <p class="font-serif">{engagement.org}</p>
+                      <p class="font-mono text-[0.72rem] text-muted">
+                        {engagement.role} · {engagement.dates}
+                      </p>
+                      {engagement.bullets.map((bullet) => (
+                        <p class="mt-1 font-serif text-[0.98rem] leading-relaxed">{bullet}</p>
+                      ))}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <div class="mt-4 border-t border-[color:var(--dossier-line)] pt-6">
+    <h3 class="font-mono text-[0.68rem] tracking-[0.16em] text-muted uppercase">Education</h3>
+    <ul class="mt-4 grid gap-4 sm:grid-cols-2">
+      {education.map((school) => (
+        <li class="flex items-start gap-3">
+          <img class="d-logo h-10 w-10 max-w-none bg-transparent p-0" src={school.logo} alt="" />
+          <div>
+            <a class="font-serif hover:(text-blue underline)" href={school.url}>
+              {school.school}
+            </a>
+            <p class="font-serif text-[0.95rem] text-muted">{school.credential}</p>
+            <p class="font-mono text-[0.72rem] text-muted">{school.dates}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
