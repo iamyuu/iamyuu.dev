@@ -30,15 +30,11 @@
   "notes": [
     {
       "kind": "suggestion",
-      "text": "The opening line already carries the years and the users."
+      "text": "The shared packages and the schema-driven forms are the part to ask about."
     },
     {
       "kind": "nit",
-      "text": "Leave Grid.js Svelte named as printed."
-    },
-    {
-      "kind": "nit",
-      "text": "Mentoring counts stay as printed: 3 and 2."
+      "text": "Grid.js Svelte is the published package, on npm."
     }
   ],
   "education": [

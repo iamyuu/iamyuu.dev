@@ -4,13 +4,7 @@
 
   type Note = { id: number; top: number; side: 'left' | 'right'; text: string }
 
-  const lines = [
-    'nit: keep the rule',
-    'nit: tabular figures',
-    'nit: strike the old step',
-    'nit: circle the current',
-    'nit: caption carries time',
-  ]
+  const lines = ['nit: shared packages', 'nit: schema-driven forms', 'suggestion: the mobile division', 'nit: Grid.js Svelte']
 
   let notes = $state<Note[]>([])
   let enabled = $state(false)

@@ -33,7 +33,7 @@ const rows = (await getCollection('stack')).sort((a, b) => a.data.order - b.data
     <p class="mt-2 font-serif">A comment thread, in the manner of a pull-request review</p>
     <div class="mt-4 border border-[color:var(--dossier-line)] bg-parchment">
       <p class="border-b border-[color:var(--dossier-line)] px-3 py-2 font-mono text-[0.68rem] text-muted">
-        src/example/field.ts · line 18 (anonymized, for layout only)
+        src/example/field.ts · line 18 (anonymized)
       </p>
       <div class="border-l-2 border-blue/50 px-3 py-3">
         <p class="font-mono text-[0.68rem] text-blue">suggestion:</p>
@@ -61,6 +61,5 @@ const rows = (await getCollection('stack')).sort((a, b) => a.data.order - b.data
         </div>
       ))}
     </div>
-    <p class="mt-3 font-mono text-[0.68rem] text-muted">Names are the printed skills list, regrouped for the sheet.</p>
   </figure>
 </section>
