@@ -10,13 +10,7 @@
   "chain": ["backend", "frontend", "mobile"],
   "chainNote": "// eight years, one path",
   "opening": "Software Engineer with 8+ years shipping web and mobile products on the TypeScript stack, for 7.5k+ telecom linemen and research tools used by 100k+ monthly users.",
-  "summary": [
-    "Proficient in frontend frameworks (React, Next.js, React Native), state and data (TanStack Query, Redux Toolkit, RTK Query), APIs (GraphQL, OpenAPI), and backends (Node.js).",
-    "Deep expertise in shared monorepo packages and design systems (atomic design, schema-driven forms and tables) and in migrating legacy platforms to React and React Native.",
-    "Partners with product managers, designers, and frontend and backend teammates to turn research platform requirements into shipped features.",
-    "Hands-on leader who built the company's first mobile division, mentoring a team of 3 mobile engineers and 2 junior developers and reviewing the juniors' code.",
-    "Guides AI coding agents with repo skills so generated code follows team conventions, and published Grid.js Svelte, an open-source package on npm."
-  ],
+  "about": "Proficient in React, Next.js, and React Native, with TanStack Query, Redux Toolkit, RTK Query, GraphQL, OpenAPI, and Node.js. The work is shared monorepo packages and design systems — atomic design, schema-driven forms and tables — and migrating legacy platforms to React and React Native. Partners with product managers, designers, and frontend and backend teammates, and built the company's first mobile division, mentoring 3 mobile engineers and 2 junior developers.",
   "photo": "https://i.pravatar.cc/480?u=iamyuu-dossier-placeholder",
   "docId": "YM-2026",
   "revision": "Rev. 2026",
@@ -30,7 +24,7 @@
   "notes": [
     {
       "kind": "suggestion",
-      "text": "The shared packages and the schema-driven forms are the part to ask about."
+      "text": "The mobile division and the shared packages are the part worth a conversation."
     },
     {
       "kind": "nit",
@@ -42,14 +36,14 @@
       "school": "BINUS University",
       "url": "https://binus.ac.id/",
       "credential": "Bachelor of Information Systems",
-      "dates": "2019 – 2023",
+      "dates": "2019–2023",
       "logo": "/images/university/binus.png"
     },
     {
       "school": "SMK Wikrama Bogor",
       "url": "https://smkwikrama.sch.id/",
       "credential": "Vocational High School, Software Engineering (Rekayasa Perangkat Lunak)",
-      "dates": "2015 – 2018",
+      "dates": "2015–2018",
       "logo": "/images/university/wikrama.png"
     }
   ]

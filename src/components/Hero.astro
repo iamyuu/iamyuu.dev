@@ -1,54 +1,97 @@
 ---
 import { getEntry } from 'astro:content'
-import Clock from '~/components/Clock.svelte'
-import RevisionChain from '~/components/RevisionChain.svelte'
-import Stamp from '~/components/Stamp.astro'
+import StampMark from '~/components/StampMark.astro'
 
 const profile = await getEntry('profile', 'site')
 if (!profile) throw new Error('Missing profile entry')
-const { name, proof, chain, chainNote, opening, role, photo, location } = profile.data
+const { name, proof, opening, photo, role, revision } = profile.data
 ---
 
-<div class="mb-8 flex items-baseline justify-between gap-4 border-t border-[color:var(--dossier-line)] pt-3">
-  <p class="d-kicker">Technical dossier</p>
-  <p class="d-kicker">Rev. 2026</p>
-</div>
-
-<div class="grid items-start gap-10 xl:grid-cols-[minmax(0,36rem)_20rem]">
-  <div>
-    <Stamp id="stamp-hero" class="mb-5 w-[4.5rem] -rotate-6" />
-    <h1 class="font-serif text-[2.7rem] leading-[0.98] tracking-[-0.02em] text-ink sm:text-[4.15rem]">{name}</h1>
-    <p class="mt-3 font-mono text-[0.78rem] text-muted">{proof}</p>
-    <div class="mt-4">
-      <RevisionChain client:load steps={chain} note={chainNote} />
-    </div>
-    <p class="mt-5 max-w-[38rem] font-serif text-[1.05rem] leading-relaxed">{opening}</p>
-  </div>
-
-  <div class="relative max-w-[22rem] pb-2">
-    <figure class="d-photo">
-      <div class="d-photo-frame">
-        <img src={photo} alt="Placeholder portrait. Not a photograph of Muhammad Yusuf." width="176" height="220" />
-        <span class="d-photo-ink" aria-hidden="true"></span>
-        <span class="d-photo-dots" aria-hidden="true"></span>
-      </div>
-      <svg class="d-clip -top-3 left-1/2 h-8 w-4 -translate-x-1/2" viewBox="0 0 24 48" aria-hidden="true">
-        <path d="M9 16c0-5 6-5 6 0v20c0 7-10 7-10 0V18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
-      </svg>
-      <p class="d-sticker">Open to Hire</p>
-    </figure>
-    <aside class="d-role z-[2] mt-4 ml-12 xl:absolute xl:top-[6.4rem] xl:left-[6.6rem] xl:mt-0 xl:ml-0">
-      <svg class="d-clip -top-3 left-6 h-7 w-4" viewBox="0 0 24 48" aria-hidden="true">
-        <path d="M9 16c0-5 6-5 6 0v20c0 7-10 7-10 0V18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
-      </svg>
-      <p class="font-mono text-[0.62rem] tracking-[0.16em] text-muted uppercase">Role</p>
-      <p class="mt-1 font-serif text-[0.98rem] leading-snug">{role}</p>
-    </aside>
-    <p class="relative z-[1] mt-3 font-mono text-[0.68rem] leading-relaxed text-muted">
-      <span class="block whitespace-nowrap">Fig. 0 · Attached · 2026</span>
-      <span class="block whitespace-nowrap">
-        Based · {location} · <Clock client:load /> UTC+7
-      </span>
+<header class="hero-b">
+  <div class="hero-main">
+    <p class="cover-kicker">
+      <span>Technical dossier</span>
+      <span class="rev">{revision}</span>
     </p>
+    <hr class="cover-rule" />
+    <h1 class="name">{name}</h1>
+    <StampMark />
+    <p class="proof">{proof}</p>
+    <span class="rev-chain" aria-label="Career path: backend, then frontend, now mobile">
+      <span class="rev-from">from</span>
+      <span class="rev-step">
+        <span class="rev-above" style="--d:0.4s">frontend</span>
+        <span class="rev-base">
+          backend
+          <svg class="rev-strike" viewBox="0 0 80 8" preserveAspectRatio="none" aria-hidden="true">
+            <path pathLength="1" style="--d:0.15s" d="M1,4.4 C18,2.6 38,5.6 58,3.5 C68,2.6 76,5 79,4.2"></path>
+          </svg>
+        </span>
+      </span>
+      <span class="rev-arrow" aria-hidden="true">→</span>
+      <span class="rev-step">
+        <span class="rev-above" style="--d:0.75s">mobile</span>
+        <span class="rev-base">
+          frontend
+          <svg class="rev-strike" viewBox="0 0 80 8" preserveAspectRatio="none" aria-hidden="true">
+            <path pathLength="1" style="--d:0.55s" d="M1.2,3.8 C22,5.6 42,2.4 62,4.6 C70,5.4 76,3.6 79,4.4"></path>
+          </svg>
+        </span>
+      </span>
+      <span class="rev-arrow" aria-hidden="true">→</span>
+      <span class="rev-step rev-anchor">
+        <span class="rev-circled">
+          <span class="rev-circled-text">mobile</span>
+          <svg class="rev-circle" aria-hidden="true" focusable="false"></svg>
+        </span>
+        <svg class="rev-leader" viewBox="0 0 28 16" aria-hidden="true">
+          <path pathLength="1" d="M1,10 C10,8 16,4 27,3"></path>
+        </svg>
+        <span class="rev-comment">// eight years, one path</span>
+      </span>
+    </span>
+    <p class="cover-lede">{opening}</p>
   </div>
-</div>
+  <aside class="hero-side" aria-label="Attached figure and notes">
+    <div class="attach">
+      <figure class="print" tabindex="0">
+        <svg class="print-clip" viewBox="0 0 18 36" aria-hidden="true">
+          <path
+            d="M6.8,26.5 L6.8,11.2 C6.8,8.1 9.1,6.2 11.5,6.2 C13.9,6.2 16.2,8.3 16.2,12.1 L16.2,24.6 C16.2,28.8 13.6,31.6 10.6,31.6 C7.6,31.6 5.2,28.7 5.2,24.4 L5.2,13.2"
+            fill="none"
+            stroke="#504e49"
+            stroke-width="1.55"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+        <div class="print-mat">
+          <div class="print-plate">
+            <img class="print-figure" src={photo} width="300" height="300" alt="Portrait placeholder" />
+            <div class="print-fx" aria-hidden="true">
+              <div class="print-wash"></div>
+              <div class="print-dots"></div>
+            </div>
+          </div>
+        </div>
+        <span class="hire-sticker">Open to Hire</span>
+        <figcaption class="print-cap">
+          <span class="print-cap-id">Fig. 0 · Attached · 2026</span>
+          <span class="print-cap-meta">Based · Jakarta · <span data-clock-hm="time">--:--</span> UTC+7</span>
+        </figcaption>
+      </figure>
+      <div class="slip clip-card" style="--x: 164px; --y: 78px; --r: -2.2deg;">
+        <svg class="paperclip" viewBox="0 0 18 36" aria-hidden="true">
+          <path
+            d="M6.8,26.5 L6.8,11.2 C6.8,8.1 9.1,6.2 11.5,6.2 C13.9,6.2 16.2,8.3 16.2,12.1 L16.2,24.6 C16.2,28.8 13.6,31.6 10.6,31.6 C7.6,31.6 5.2,28.7 5.2,24.4 L5.2,13.2"
+            fill="none"
+            stroke="#504e49"
+            stroke-width="1.55"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+        <p class="slip-k">Role</p>
+        <p class="slip-v">{role}</p>
+      </div>
+    </div>
+  </aside>
+</header>

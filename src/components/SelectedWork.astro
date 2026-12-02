@@ -1,26 +1,81 @@
 ---
 import { getCollection } from 'astro:content'
-import WorkArchive from '~/components/WorkArchive.svelte'
-import { toCard } from '~/lib/projects'
+import FigureFlow from '~/components/FigureFlow.astro'
+import WireSheet from '~/components/WireSheet.astro'
 
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order).map((entry) => toCard(entry))
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order)
 ---
 
-<section id="work" class="relative mt-16 scroll-mt-28 border-t border-[color:var(--dossier-line)] pt-10">
-  <div class="xl:grid xl:grid-cols-[minmax(0,1fr)_12rem] xl:gap-10">
-    <div>
-      <p class="font-mono text-[0.75rem] tracking-[0.16em] text-blue">02</p>
-      <h2 class="mt-1 font-serif text-[2.4rem] leading-none">Selected work</h2>
-      <p class="mt-4 max-w-[40rem] font-serif text-[1.05rem] leading-relaxed">
-        Two reserved folders. A real project will be filed here when it is chosen. Nothing below is a case study yet.
-      </p>
+<section class="ch" id="work">
+  <div class="col">
+    <p class="section-num">02</p>
+    <h2 class="section-title">Selected work</h2>
+    <p class="section-lede">Each study is a folder. Later ones rest on the earlier tabs.</p>
+    <div class="work-stack">
+      {
+        projects.map((project, index) => (
+          <article
+            class:list={['work-folder', { 'has-wire': project.data.wire }]}
+            style={`--i: ${index};`}
+            id={`item-${project.data.number}`}
+          >
+            {project.data.wire && <WireSheet />}
+            <div class="folder-sheet">
+              <div class:list={['folder-tab', project.data.tab]}>{project.data.category}</div>
+              <div class="folder-body">
+                <p class="cat-no">No. {project.data.number}</p>
+                <h3>{project.data.title}</h3>
+                <p class="file-stamp">{project.data.filed}</p>
+                {project.data.confidential && (
+                  <p class="tags">
+                    <span class="tag">Confidential · public summary</span>
+                  </p>
+                )}
+                <p class="project-lede">{project.data.lede}</p>
+                <div class="project-grid">
+                  <FigureFlow steps={project.data.steps} caption={project.data.fig} blueprint={project.data.blueprint} />
+                  <div class="rows">
+                    <div>
+                      <p class="row-k">Problem</p>
+                      <p class="row-v">{project.data.problem}</p>
+                    </div>
+                    <div>
+                      <p class="row-k">What I did</p>
+                      <p class="row-v">{project.data.did}</p>
+                    </div>
+                    <div>
+                      <p class="row-k">Result</p>
+                      <p class="row-v">{project.data.result}</p>
+                    </div>
+                  </div>
+                </div>
+                <ul class="shelf">
+                  <li>
+                    <span>Shelf</span> {project.data.shelf}
+                  </li>
+                  <li>
+                    <span>Class</span> {project.data.shelfClass}
+                  </li>
+                  <li>
+                    <span>Span</span> {project.data.span}
+                  </li>
+                  <li>
+                    <span>Status</span> {project.data.status}
+                  </li>
+                </ul>
+                <p class="study-link">
+                  <a href={`/work/${project.id}`}>Open the study</a>
+                  {project.data.href && <a href={project.data.href}>View on npm</a>}
+                </p>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+      <div class="stack-end" aria-hidden="true"></div>
     </div>
-    <aside class="mt-6 hidden xl:mt-16 xl:block">
-      <p class="font-mono text-[0.72rem] leading-relaxed text-blue">// read</p>
-      <p class="mt-2 font-serif text-[0.92rem] leading-snug">Two reserved slots. Diagrams wait for a real filing.</p>
-    </aside>
   </div>
-  <div class="mt-8">
-    <WorkArchive client:visible {projects} />
+  <div class="gutter">
+    <p class="ann"><span class="k">// read</span><br />Scan the three rows. Skip the diagrams if short on time.</p>
   </div>
 </section>

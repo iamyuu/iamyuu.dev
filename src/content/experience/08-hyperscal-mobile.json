@@ -1,0 +1,15 @@
+{
+  "order": 8,
+  "rail": "Rev. 7",
+  "path": "mobile",
+  "years": "Oct 2025 – Present",
+  "role": "Software Engineer (Mobile Lead)",
+  "org": "Hyperscal",
+  "url": "https://hyperscal.com/",
+  "blurb": "Telecom software platform for Converge ICT (The biggest telecommunications in Philippines)",
+  "lines": [
+    "Led and mentored a team of 3 mobile engineers while building the company's first React Native mobile division for 7.5k+ telecom linemen.",
+    "Built Fastlane CI/CD that releases to Managed Google Play automatically, cutting release time from 30–45 minutes to 7–10 minutes.",
+    "Built a mobile icon pipeline that compiles only the icons in use into a native font embedded in the app build, replacing direct SVG rendering and cutting icon bundle size by ~70%."
+  ]
+}

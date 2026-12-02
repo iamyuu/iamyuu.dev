@@ -1,0 +1,12 @@
+{
+  "order": 5,
+  "rail": "Rev. 4",
+  "path": "frontend",
+  "years": "Jun 2021 – Jun 2022",
+  "role": "React Developer",
+  "org": "DataOn",
+  "url": "https://dataon.com/",
+  "lines": [
+    "Built a React drag-and-drop report builder for SunFish HR, used by 2,000+ companies."
+  ]
+}

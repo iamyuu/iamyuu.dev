@@ -1,0 +1,21 @@
+{
+  "order": 1,
+  "number": "001",
+  "title": "Linemen app",
+  "category": "Mobile",
+  "tab": "tab-0",
+  "filed": "Oct 2025 – Present",
+  "lede": "A React Native app for telecom linemen: job assignment, GPS verification, and activation documentation, on one Android codebase.",
+  "problem": "The mobile work covered job assignment tracking, GPS verification, and activation documentation for 7.5k+ telecom linemen, across legacy mobile systems.",
+  "did": "Architected the React Native app from scratch, built a mobile icon pipeline that compiles only the icons in use into a native font embedded in the app build, and built Fastlane CI/CD that releases to Managed Google Play automatically.",
+  "result": "The division serves 7.5k+ telecom linemen. The icon pipeline cut icon bundle size by ~70%. Release time went from 30–45 minutes to 7–10 minutes.",
+  "shelf": "Hyperscal",
+  "shelfClass": "Mobile application",
+  "span": "Oct 2025 – Present",
+  "status": "Confidential · public summary",
+  "confidential": true,
+  "steps": ["Jobs", "Icon font", "Release"],
+  "fig": "fig. 02 — jobs to release",
+  "wire": true,
+  "blueprint": true
+}

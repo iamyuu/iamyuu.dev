@@ -1,65 +1,98 @@
 ---
-import { getCollection } from 'astro:content'
+import { getCollection, getEntry } from 'astro:content'
 
 const principles = (await getCollection('principles')).sort((a, b) => a.data.order - b.data.order)
-const rows = (await getCollection('stack')).sort((a, b) => a.data.order - b.data.order)
+const stack = (await getCollection('stack')).sort((a, b) => a.data.order - b.data.order)
+const profile = await getEntry('profile', 'site')
+if (!profile) throw new Error('Missing profile entry')
+const { talks, education } = profile.data
 ---
 
-<section id="method" class="mt-16 scroll-mt-28 border-t border-[color:var(--dossier-line)] pt-10">
-  <div class="xl:grid xl:grid-cols-[minmax(0,1fr)_12rem] xl:gap-10">
-    <div>
-      <p class="font-mono text-[0.75rem] tracking-[0.16em] text-blue">04</p>
-      <h2 class="mt-1 font-serif text-[2.4rem] leading-none">How I work</h2>
-      <p class="mt-4 max-w-[40rem] font-serif text-[1.05rem] leading-relaxed">Four working notes, a review comment, and a stack sheet.</p>
+<section class="ch" id="howiwork">
+  <div class="col">
+    <p class="section-num">04</p>
+    <h2 class="section-title">How I work</h2>
+    <p class="section-lede">Four working notes, a review comment, and a stack sheet.</p>
+    <div class="principles">
+      {
+        principles.map((item, index) => (
+          <article class="principle">
+            <p class="principle-k">{String(index + 1).padStart(2, '0')}</p>
+            <h3>{item.data.title}</h3>
+            <p>{item.data.body}</p>
+          </article>
+        ))
+      }
     </div>
-    <aside class="mt-6 hidden xl:mt-16 xl:block">
-      <p class="font-mono text-[0.72rem] leading-relaxed text-blue">// method</p>
-      <p class="mt-2 font-serif text-[0.92rem] leading-snug">Four notes, one review, a stack sheet.</p>
-    </aside>
-  </div>
 
-  <ol class="mt-8 grid border-t border-l border-[color:var(--dossier-line)] sm:grid-cols-2">
-    {principles.map((principle, index) => (
-      <li class="border-r border-b border-[color:var(--dossier-line)] p-5">
-        <p class="font-mono text-[0.72rem] text-blue">{String(index + 1).padStart(2, '0')}</p>
-        <h3 class="mt-2 font-serif text-[1.35rem] leading-tight">{principle.data.title}</h3>
-        <p class="mt-2 font-serif leading-relaxed">{principle.data.body}</p>
-      </li>
-    ))}
-  </ol>
-
-  <figure class="mt-8 bg-ivory p-5 shadow-ring shadow-card">
-    <figcaption class="font-mono text-[0.72rem] text-muted">fig. 06 — Anonymized review</figcaption>
-    <p class="mt-2 font-serif">A comment thread, in the manner of a pull-request review</p>
-    <div class="mt-4 border border-[color:var(--dossier-line)] bg-parchment">
-      <p class="border-b border-[color:var(--dossier-line)] px-3 py-2 font-mono text-[0.68rem] text-muted">
-        src/example/field.ts · line 18 (anonymized)
-      </p>
-      <div class="border-l-2 border-blue/50 px-3 py-3">
-        <p class="font-mono text-[0.68rem] text-blue">suggestion:</p>
-        <p class="mt-1 font-serif text-[0.98rem] leading-relaxed">
-          Render the field from the schema so the label is not typed a second time.
-        </p>
-      </div>
-      <div class="border-t border-[color:var(--dossier-line)] border-l-2 border-l-blue/30 px-3 py-3">
-        <p class="font-mono text-[0.68rem] text-blue">nit:</p>
-        <p class="mt-1 font-serif text-[0.98rem] leading-relaxed">
-          The sample value is already in the fixture. No need to repeat it in the comment.
-        </p>
-      </div>
-    </div>
-  </figure>
-
-  <figure class="mt-6 bg-ivory p-5 shadow-ring shadow-card">
-    <figcaption class="font-mono text-[0.72rem] text-muted">fig. 07 — Stack, by category</figcaption>
-    <p class="mt-2 font-serif">A spec sheet, not a logo wall</p>
-    <div class="mt-4 divide-y divide-[color:var(--dossier-line)] border border-[color:var(--dossier-line)]">
-      {rows.map((row) => (
-        <div class="grid gap-2 px-3 py-3 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:gap-4">
-          <h3 class="font-mono text-[0.66rem] tracking-[0.14em] text-blue uppercase">{row.data.label}</h3>
-          <p class="font-serif text-[0.98rem] leading-relaxed">{row.data.items.join(' · ')}</p>
+    <figure class="figure" style="margin-top: 0;">
+      <p class="figure-id">fig. 06 — Anonymized review</p>
+      <p class="figure-label">A comment thread, in the manner of a pull-request review</p>
+      <div class="review-thread">
+        <p class="review-file">src/example/field.ts · line 18</p>
+        <div class="review-note">
+          <span class="review-kind">suggestion:</span>
+          <p class="review-body">Render the form from the schema so the field list is not typed twice.</p>
         </div>
-      ))}
-    </div>
-  </figure>
+        <div class="review-note">
+          <span class="review-kind">nit:</span>
+          <p class="review-body">The shared package already exports this field. Use it.</p>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="figure">
+      <p class="figure-id">fig. 07 — Stack, by category</p>
+      <p class="figure-label">A spec sheet, not a logo wall</p>
+      <table class="spec">
+        <tbody>
+          {
+            stack.map((row) => (
+              <tr>
+                <th>{row.data.label}</th>
+                <td>{row.data.items.join(' · ')}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </figure>
+
+    <figure class="figure">
+      <p class="figure-id">fig. 08 — Education</p>
+      <table class="spec">
+        <tbody>
+          {
+            education.map((school) => (
+              <tr>
+                <th>
+                  <a href={school.url}>{school.school}</a>
+                </th>
+                <td>
+                  {school.credential} · {school.dates}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </figure>
+
+    <figure class="figure">
+      <p class="figure-id">fig. 09 — Talks</p>
+      <table class="spec">
+        <tbody>
+          {
+            talks.map((talk) => (
+              <tr>
+                <th>{talk.title}</th>
+                <td>{talk.event}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </figure>
+  </div>
+  <div class="gutter"></div>
 </section>

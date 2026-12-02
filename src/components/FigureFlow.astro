@@ -1,0 +1,59 @@
+---
+interface Props {
+  steps: [string, string, string]
+  caption: string
+  blueprint?: boolean
+}
+
+const { steps, caption, blueprint = false } = Astro.props
+const [a, b, c] = steps
+---
+
+<div class:list={['fig-plate', { 'is-blueprint': blueprint }]}>
+  {
+    blueprint && (
+      <svg class="fig-bp-rule" viewBox="0 0 220 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="220" height="16" fill="#f5f4ed" />
+        <line x1="0" y1="16" x2="220" y2="16" stroke="#d9d4c8" stroke-width="1" />
+        <line x1="20" y1="10" x2="20" y2="16" stroke="#6b6a64" stroke-width="1" />
+        <line x1="60" y1="10" x2="60" y2="16" stroke="#6b6a64" stroke-width="1" />
+        <line x1="100" y1="10" x2="100" y2="16" stroke="#6b6a64" stroke-width="1" />
+        <line x1="140" y1="10" x2="140" y2="16" stroke="#6b6a64" stroke-width="1" />
+        <line x1="180" y1="10" x2="180" y2="16" stroke="#6b6a64" stroke-width="1" />
+        <line x1="40" y1="12" x2="40" y2="16" stroke="#6b6a64" stroke-width="1" />
+        <line x1="80" y1="12" x2="80" y2="16" stroke="#6b6a64" stroke-width="1" />
+        <line x1="120" y1="12" x2="120" y2="16" stroke="#6b6a64" stroke-width="1" />
+        <line x1="160" y1="12" x2="160" y2="16" stroke="#6b6a64" stroke-width="1" />
+        <line x1="200" y1="12" x2="200" y2="16" stroke="#6b6a64" stroke-width="1" />
+        <text x="18" y="8" font-family="JetBrains Mono, monospace" font-size="7" fill="#6b6a64">
+          0
+        </text>
+        <text x="56" y="8" font-family="JetBrains Mono, monospace" font-size="7" fill="#6b6a64">
+          10
+        </text>
+        <text x="96" y="8" font-family="JetBrains Mono, monospace" font-size="7" fill="#6b6a64">
+          20
+        </text>
+        <text x="136" y="8" font-family="JetBrains Mono, monospace" font-size="7" fill="#6b6a64">
+          30
+        </text>
+        <text x="176" y="8" font-family="JetBrains Mono, monospace" font-size="7" fill="#6b6a64">
+          40
+        </text>
+      </svg>
+    )
+  }
+  <svg class:list={{ 'fig-diagram': blueprint }} viewBox="0 0 220 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="8.5" y="34.5" width="54" height="28" rx="3" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1"></rect>
+    <text x="35" y="52" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#3d3d3a">{a}</text>
+    <path d="M62 48 H80" stroke="#3d3d3a" fill="none"></path>
+    <path d="M76 44 L80 48 L76 52" stroke="#3d3d3a" fill="none"></path>
+    <rect x="80.5" y="34.5" width="54" height="28" rx="3" fill="#faf9f5" stroke="#1B365D" stroke-width="1"></rect>
+    <text x="107" y="52" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#1B365D">{b}</text>
+    <path d="M134 48 H152" stroke="#3d3d3a" fill="none"></path>
+    <path d="M148 44 L152 48 L148 52" stroke="#3d3d3a" fill="none"></path>
+    <rect x="152.5" y="34.5" width="54" height="28" rx="3" fill="#faf9f5" stroke="#3d3d3a" stroke-width="1"></rect>
+    <text x="179" y="52" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#3d3d3a">{c}</text>
+  </svg>
+  <p class="fig-cap">{caption}</p>
+</div>

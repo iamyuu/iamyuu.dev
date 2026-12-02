@@ -1,0 +1,12 @@
+{
+  "order": 2,
+  "rail": "Rev. 1",
+  "path": "backend",
+  "years": "Jul 2018 – Sep 2018",
+  "role": "Back End Developer",
+  "org": "Multi Visi Paragon",
+  "url": "https://multivisiparagon.co.id/",
+  "lines": [
+    "Maintained and improved Node.js and PostgreSQL services for client business applications."
+  ]
+}

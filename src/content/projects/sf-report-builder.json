@@ -1,0 +1,21 @@
+{
+  "order": 3,
+  "number": "003",
+  "title": "SF Report Builder",
+  "category": "Reports",
+  "tab": "tab-2",
+  "filed": "Jun 2021 – Jun 2022",
+  "lede": "A visual report builder so non-technical users can create, preview, and export custom reports without engineering support.",
+  "problem": "Non-technical users of SunFish HR needed to create, preview, and export custom reports without engineering support.",
+  "did": "Built a React drag-and-drop report builder for SunFish HR.",
+  "result": "Used by 2,000+ companies.",
+  "shelf": "DataOn",
+  "shelfClass": "Web application",
+  "span": "Jun 2021 – Jun 2022",
+  "status": "Confidential · public summary",
+  "confidential": true,
+  "steps": ["Fields", "Preview", "Export"],
+  "fig": "fig. 04 — fields to export",
+  "wire": false,
+  "blueprint": false
+}

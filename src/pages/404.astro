@@ -7,14 +7,10 @@ const name = profile?.data.name ?? 'Muhammad Yusuf'
 ---
 
 <Layout title={`Not filed · ${name}`} description="This page is not in the dossier.">
-  <main class="max-w-[36rem] py-10">
-    <p class="d-kicker">404</p>
-    <h1 class="mt-3 font-serif text-[2.6rem] leading-none">Not filed</h1>
-    <p class="mt-4 font-serif text-[1.05rem] leading-relaxed">This page is not in the dossier.</p>
-    <p class="mt-6">
-      <a class="text-blue hover:(underline)" href="/">
-        Return to the dossier
-      </a>
-    </p>
+  <main class="study-page">
+    <p class="section-num">404</p>
+    <h1 class="study-title">Not filed</h1>
+    <p class="section-lede">This page is not in the dossier.</p>
+    <p class="study-link"><a href="/">Return to the dossier</a></p>
   </main>
 </Layout>

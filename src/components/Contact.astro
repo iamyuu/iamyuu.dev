@@ -1,45 +1,30 @@
 ---
 import { getEntry } from 'astro:content'
-import Stamp from '~/components/Stamp.astro'
+import StampMark from '~/components/StampMark.astro'
 
 const profile = await getEntry('profile', 'site')
 if (!profile) throw new Error('Missing profile entry')
-const { email, docId, revision } = profile.data
+const { email, location, revision } = profile.data
 ---
 
-<section id="contact" class="mt-16 scroll-mt-28 border-t border-[color:var(--dossier-line)] pt-10">
-  <div class="xl:grid xl:grid-cols-[minmax(0,1fr)_12rem] xl:gap-10">
-    <div>
-      <p class="font-mono text-[0.75rem] tracking-[0.16em] text-blue">05</p>
-      <h2 class="mt-1 font-serif text-[2.4rem] leading-none">Contact</h2>
-      <p class="mt-4 max-w-[40rem] font-serif text-[1.05rem] leading-relaxed">The dossier ends here.</p>
+<section class="ch" id="contact">
+  <div class="col">
+    <p class="section-num">05</p>
+    <h2 class="section-title">Contact</h2>
+    <p class="section-lede">Prepared for recruiters and freelance clients.</p>
+    <div class="end-wrap">
+      <div class="end-block">
+        <p class="end-kicker">End of document</p>
+        <p>Muhammad Yusuf · {location}</p>
+        <p>{revision}</p>
+      </div>
+      <StampMark class="rev-stamp rev-stamp-close" />
     </div>
-    <aside class="mt-6 hidden xl:mt-16 xl:block">
-      <p class="font-mono text-[0.72rem] leading-relaxed text-blue">// close</p>
-      <p class="mt-2 font-serif text-[0.92rem] leading-snug">End of document.</p>
-    </aside>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="/cv.pdf">Download CV</a>
+      <a class="btn btn-ghost" href={`mailto:${email}`}>Let’s work together</a>
+    </div>
+    <p class="contact-meta">{email}</p>
   </div>
-
-  <div class="relative mt-8 max-w-[40rem] bg-ivory px-5 py-5 shadow-ring shadow-card">
-    <Stamp id="stamp-close" class="absolute top-4 right-4 w-16 -rotate-6 opacity-80" />
-    <p class="font-mono text-[0.68rem] tracking-[0.16em] text-muted uppercase">End of document</p>
-    <p class="mt-2 max-w-[24rem] font-serif text-[1.05rem] leading-relaxed">Prepared for recruiters and freelance clients.</p>
-    <p class="mt-2 font-mono text-[0.72rem] text-muted">
-      {docId} · {revision}
-    </p>
-  </div>
-
-  <div class="mt-6 flex flex-wrap gap-3">
-    <a class="d-btn d-btn-fill" href="/cv.pdf">
-      Download CV
-    </a>
-    <a class="d-btn d-btn-line" href={`mailto:${email}`}>
-      Let's work together
-    </a>
-  </div>
-  <p class="mt-4 font-mono text-[0.85rem]">
-    <a class="hover:(text-blue underline)" href={`mailto:${email}`}>
-      {email}
-    </a>
-  </p>
+  <div class="gutter"></div>
 </section>

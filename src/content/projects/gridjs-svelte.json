@@ -1,0 +1,22 @@
+{
+  "order": 4,
+  "number": "004",
+  "title": "Grid.js Svelte",
+  "category": "npm",
+  "tab": "tab-3",
+  "filed": "Published on npm",
+  "lede": "An open-source Svelte wrapper for Grid.js, published on npm to simplify interactive data tables.",
+  "problem": "Svelte apps needed a simpler way to integrate Grid.js interactive data tables.",
+  "did": "Published Grid.js Svelte, an open-source Svelte wrapper for Grid.js, on npm.",
+  "result": "The package is on npm for Svelte apps that need interactive data tables.",
+  "shelf": "Open source",
+  "shelfClass": "npm package",
+  "span": "Published",
+  "status": "On npm",
+  "confidential": false,
+  "href": "https://npmx.dev/package/gridjs-svelte",
+  "steps": ["Data", "Grid.js", "Svelte"],
+  "fig": "fig. 05 — data to svelte",
+  "wire": false,
+  "blueprint": false
+}

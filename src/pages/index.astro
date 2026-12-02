@@ -6,7 +6,6 @@ import Experience from '~/components/Experience.astro'
 import Hero from '~/components/Hero.astro'
 import Method from '~/components/Method.astro'
 import SelectedWork from '~/components/SelectedWork.astro'
-import Toc from '~/components/Toc.svelte'
 import Layout from '~/layouts/Layout.astro'
 
 const profile = await getEntry('profile', 'site')
@@ -15,17 +14,34 @@ const { name, opening } = profile.data
 ---
 
 <Layout title={`${name} · Technical dossier`} description={opening}>
-  <div class="xl:grid xl:grid-cols-[9.25rem_minmax(0,1fr)] xl:gap-10">
-    <div class="sticky top-14 z-30 -mx-5 mb-6 border-b border-[color:var(--dossier-line)] bg-parchment/95 px-5 py-3 backdrop-blur-sm xl:top-24 xl:z-auto xl:mx-0 xl:mb-0 xl:self-start xl:border-0 xl:bg-transparent xl:p-0">
-      <Toc client:load />
-    </div>
-    <main>
-      <Hero />
+  <Hero />
+  <div class="body-with-toc">
+    <nav class="toc" aria-label="Contents">
+      <p class="toc-k">Contents</p>
+      <ol>
+        <li>
+          <a href="#about" class="is-active"><span class="toc-num">01</span>About</a>
+        </li>
+        <li>
+          <a href="#work"><span class="toc-num">02</span>Work</a>
+        </li>
+        <li>
+          <a href="#experience"><span class="toc-num">03</span>Experience</a>
+        </li>
+        <li>
+          <a href="#howiwork"><span class="toc-num">04</span>Method</a>
+        </li>
+        <li>
+          <a href="#contact"><span class="toc-num">05</span>Contact</a>
+        </li>
+      </ol>
+    </nav>
+    <div class="body-main">
       <About />
       <SelectedWork />
       <Experience />
       <Method />
       <Contact />
-    </main>
+    </div>
   </div>
 </Layout>

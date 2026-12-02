@@ -1,0 +1,21 @@
+{
+  "order": 2,
+  "number": "002",
+  "title": "Research tools",
+  "category": "Research",
+  "tab": "tab-1",
+  "filed": "Jul 2022 – Jun 2025",
+  "lede": "React research and survey tools for a consumer research platform used across Southeast Asia.",
+  "problem": "Populix needed React tools for survey creation, data visualization, and insights on a platform used by 100k+ monthly users.",
+  "did": "Built the React and GraphQL UIs, CI checks and integration tests, and optimized the React build and dependency setup.",
+  "result": "The tools are used by 100k+ monthly users. Manual QA effort fell by ~60%, and build times fell by ~30%.",
+  "shelf": "Populix",
+  "shelfClass": "Web application",
+  "span": "Jul 2022 – Jun 2025",
+  "status": "Confidential · public summary",
+  "confidential": true,
+  "steps": ["Survey", "CI checks", "Build"],
+  "fig": "fig. 03 — survey to build",
+  "wire": false,
+  "blueprint": false
+}

@@ -1,0 +1,12 @@
+{
+  "order": 3,
+  "rail": "Rev. 2",
+  "path": "backend",
+  "years": "Sep 2018 – Dec 2018",
+  "role": "PHP Developer",
+  "org": "Mimopay",
+  "url": "https://www.mimopay.com",
+  "lines": [
+    "Built Gamespark, a Laravel esports news and tournament product, with automatic bracket generation for ~30 tournaments and a frontend bracket UI covering ~6 bracket flows."
+  ]
+}

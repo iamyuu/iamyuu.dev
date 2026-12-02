@@ -1,0 +1,15 @@
+{
+  "order": 6,
+  "rail": "Rev. 5",
+  "path": "frontend",
+  "years": "Jul 2022 – Jun 2025",
+  "role": "Frontend Engineer",
+  "org": "Populix",
+  "url": "https://info.populix.co/",
+  "blurb": "Consumer research platform, 1M+ respondents across Southeast Asia",
+  "lines": [
+    "Partnered with frontend, backend, product, and design to deliver React research and survey tools used by 100k+ monthly users.",
+    "Built CI checks and integration tests, reducing manual QA effort by ~60%.",
+    "Optimized the React build and dependency setup, reducing build times by ~30%."
+  ]
+}

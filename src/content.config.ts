@@ -2,31 +2,18 @@ import { glob } from 'astro/loaders'
 import { defineCollection } from 'astro:content'
 import { z } from 'astro/zod'
 
-const engagement = z.object({
-  org: z.string(),
-  url: z.url().optional(),
-  logo: z.string().optional(),
-  blurb: z.string().optional(),
-  role: z.string(),
-  dates: z.string(),
-  bullets: z.array(z.string().min(1)),
-})
-
 const experience = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/experience' }),
   schema: z.object({
     order: z.number().int(),
-    kind: z.enum(['preface', 'revision']),
-    rev: z.string().optional(),
-    track: z.string(),
-    label: z.string(),
-    span: z.string(),
-    posts: z.array(
-      engagement.extend({
-        compact: z.boolean().optional(),
-        engagements: z.array(engagement).optional(),
-      })
-    ),
+    rail: z.string(),
+    path: z.string(),
+    years: z.string(),
+    role: z.string(),
+    org: z.string(),
+    url: z.url().optional(),
+    blurb: z.string().optional(),
+    lines: z.array(z.string().min(1)).min(1).max(3),
   }),
 })
 
@@ -37,8 +24,9 @@ const projects = defineCollection({
     number: z.string(),
     title: z.string(),
     category: z.string(),
+    tab: z.string(),
     filed: z.string(),
-    summary: z.string(),
+    lede: z.string(),
     problem: z.string(),
     did: z.string(),
     result: z.string(),
@@ -46,8 +34,12 @@ const projects = defineCollection({
     shelfClass: z.string(),
     span: z.string(),
     status: z.string(),
-    placeholder: z.boolean(),
+    confidential: z.boolean(),
     href: z.url().optional(),
+    steps: z.tuple([z.string(), z.string(), z.string()]),
+    fig: z.string(),
+    wire: z.boolean().optional(),
+    blueprint: z.boolean().optional(),
   }),
 })
 
@@ -80,11 +72,10 @@ const profile = defineCollection({
     website: z.url(),
     location: z.string(),
     proof: z.string(),
-    // Three-step hero mark. The experience log keeps the full CV role list.
     chain: z.array(z.string()).length(3),
     chainNote: z.string(),
     opening: z.string(),
-    summary: z.array(z.string()).min(1),
+    about: z.string(),
     photo: z.url(),
     docId: z.string(),
     revision: z.string(),
@@ -97,7 +88,7 @@ const profile = defineCollection({
         credential: z.string(),
         dates: z.string(),
         logo: z.string(),
-      })
+      }),
     ),
   }),
 })

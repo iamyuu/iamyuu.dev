@@ -1,0 +1,15 @@
+{
+  "order": 7,
+  "rail": "Rev. 6",
+  "path": "frontend",
+  "years": "Jul 2025 – Oct 2025",
+  "role": "Software Engineer (Frontend Web)",
+  "org": "Hyperscal",
+  "url": "https://hyperscal.com/",
+  "blurb": "Telecom software platform for Converge ICT (The biggest telecommunications in Philippines)",
+  "lines": [
+    "Built a TypeScript API client from merged API specs, removing ~80% of hand-written types.",
+    "Built a shared form package that renders forms from server schemas, removing ~70% of hand-written form code.",
+    "Built a React file-based route generator, cutting route setup by ~60%."
+  ]
+}
